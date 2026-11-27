@@ -1,0 +1,6 @@
+name,category,url,signin,tools
+# Made-up servers on example.test (not real vendors). Tool counts are illustrative.
+Example Leads,Sourcing,https://mcp.example.test/v1/mcp?token={YOUR-API-KEY},API key,2
+Example Chat,LinkedIn outreach,https://mcp.example.test/chat,OAuth,56
+Example Scraper,Research and scraping,https://mcp.example.test/scrape,Check docs,29
+Example CRM,CRM,https://mcp.example.test/crm/mcp,OAuth,48
