@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-connect-snippet | OneGTMLab</title>
+<meta name="description" content="Swift CLI that turns an MCP server list (URL, sign-in, tool count) into claude mcp add commands and .mcp.json blocks, with API-key placeholders moved to env vars.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">mcp-connect-snippet</h1>
+<p dir="auto">A small Swift command-line tool for the job behind the page<br>
+<a href="https://www.onegtmlab.dev/tool-directory/mcp-servers">Official MCP servers for GTM tools</a>: you have the URL, the sign-in<br>
+type and the tool count of an MCP server, and you want the exact snippet to connect it to Claude Code.</p>
+<p dir="auto">It follows the structure of that page, <strong>read 25 Oct 2026</strong>: every server has a URL to paste, a sign-in shown as<br>
+API key, OAuth or Check docs, and a number of tools. Some API-key servers show a placeholder such as <code class="notranslate">{YOUR-API-KEY}</code> inside<br>
+the URL. Servers change, so check the vendor's own docs before relying on a snippet. Swift 5.9 or later, no dependencies.</p>
+<h2 dir="auto">What it does</h2>
+<p dir="auto">You keep a small catalogue file (<code class="notranslate">name,category,url,signin,tools</code>, one server per line). The tool then:</p>
+<ul dir="auto">
+<li><code class="notranslate">summary</code> prints the same header figures the page shows: how many servers, how many categories, how many sign in with<br>
+OAuth, with an API key, or need a docs check.</li>
+<li><code class="notranslate">find</code> looks a server up by name or category.</li>
+<li><code class="notranslate">connect</code> prints a <code class="notranslate">claude mcp add --transport http</code> command and a <code class="notranslate">.mcp.json</code> block. A <code class="notranslate">{YOUR-API-KEY}</code> placeholder is<br>
+turned into an environment variable reference so the key is not typed into a file, and the last line says what is left to<br>
+do for that sign-in type (OAuth: run <code class="notranslate">/mcp</code>; API key: export the variable and keep the file out of version control).</li>
+</ul>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">swift run mcp-connect-snippet summary examples/catalogue.csv
+swift run mcp-connect-snippet find crm examples/catalogue.csv
+swift run mcp-connect-snippet connect <span class="pl-s"><span class="pl-pds">"</span>Example Leads<span class="pl-pds">"</span></span> examples/catalogue.csv</pre></div>
+<p dir="auto"><code class="notranslate">examples/catalogue.csv</code> is made up: the servers are on <code class="notranslate">example.test</code>, not real vendors. For real servers copy the row from<br>
+the directory page.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">swift run mcp-connect-checks</pre></div>
+<p dir="auto">The checks run the parser, the summary counts, the placeholder handling, the generated command and <code class="notranslate">.mcp.json</code> (parsed as<br>
+JSON) and the next-step text per sign-in type, all on the made-up catalogue. MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/mcp-connect-snippet">github.com/jaizendra-netizen/mcp-connect-snippet</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "mcp-connect-snippet",
+  "description": "Swift CLI that turns an MCP server list (URL, sign-in, tool count) into claude mcp add commands and .mcp.json blocks, with API-key placeholders moved to env vars.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
